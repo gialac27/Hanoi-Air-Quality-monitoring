@@ -5,6 +5,7 @@ A Streamlit web app that loads real hourly air-pollution data from three Hanoi m
 (AQI) scores, and shows in plain language how clean the air is and what to do about it.
 
 The menu has four pages: **Overview**, **Look up a day**, **Compare stations** and **Bad air days**.  
+The menu has four pages: **Overview**, **Look up a day**, **Compare stations** and **Bad air days**. 
 
 ## Data from OpenAQ, automatically
 
