@@ -23,13 +23,12 @@ try:
     import streamlit as st
     from streamlit.runtime import exists as running_in_streamlit
 except ImportError:
-    print("Streamlit or matplotlib is not installed for this Python.\n"
-          "In the VS Code terminal, run:   python -m pip install -r requirements.txt")
+    print("Streamlit or matplotlib is not installed for this Python.\n")
     sys.exit(1)
 
 # Started with "python app.py" Then start it properly with Streamlit.
 if __name__ == "__main__" and not running_in_streamlit():
-    print("Starting the app... it will open in your web browser. Press Ctrl+C here to stop it.")
+    print("Starting the app... it will open in your web browser.")
     subprocess.run([sys.executable, "-m", "streamlit", "run", os.path.abspath(__file__)])
     sys.exit()
 
@@ -86,9 +85,10 @@ PLAIN_POLLUTANTS = """
 """
 
 PLAIN_AQI = """
-**What is the AQI?** The Air Quality Index turns the PM2.5 and PM10 measurements for a whole day
-into **one score from 0 to 500**. The higher the score, the worse the air. We use the method of the
-US Environmental Protection Agency. A day needs at least 18 hours of measurements to get a score.
+**What is the AQI?** The Air Quality Index turns the PM2.5, PM10, O₃, CO, SO₂, and NO₂ measurements for a whole day
+into **one score from 0 to 500**. The higher the score, the worse the air. 
+Stations don't always measure every pollutant, so AQI is calculated from whichever pollutants are available. 
+A day needs at least 18 hours of measurements to get a score.
 """
 
 COLUMN_HELP = {
@@ -294,6 +294,7 @@ def page_overview(menu):
     st.markdown("<br>".join(f"{badge(name)} &nbsp; {'' if lo is None else f'**{lo}+** – '}{advice}"
                             for name, (lo, _, _, advice) in LEVELS.items()), unsafe_allow_html=True)
     st.markdown(PLAIN_UNITS)
+
     with st.expander("What is each pollutant?"):
         st.markdown(PLAIN_POLLUTANTS)
 
