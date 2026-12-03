@@ -294,11 +294,6 @@ def page_overview(menu):
     st.markdown("<br>".join(f"{badge(name)} &nbsp; {'' if lo is None else f'**{lo}+** – '}{advice}"
                             for name, (lo, _, _, advice) in LEVELS.items()), unsafe_allow_html=True)
     st.markdown(PLAIN_UNITS)
-    with st.expander("Try it: what does a PM2.5 measurement mean?"):
-        value = st.number_input("Average PM2.5 over a day (µg/m³)", 0.0, 1000.0, 40.0, step=5.0)
-        score = sub_index(value, PM25_TABLE, 1)
-        st.markdown(f"A daily average of **{value:g} µg/m³** gives an AQI of **{score}**: "
-                    f"{badge(category(score))}", unsafe_allow_html=True)
     with st.expander("What is each pollutant?"):
         st.markdown(PLAIN_POLLUTANTS)
 
