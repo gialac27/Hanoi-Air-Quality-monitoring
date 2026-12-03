@@ -441,8 +441,5 @@ if last_problem():
     st.sidebar.error(f"Last download did not work: {last_problem()}")
 if api_problem():
     st.sidebar.warning(f"Could not get the newest hours: {api_problem()}")
-with st.sidebar.expander("What does µg/m³ mean?"):
-    st.markdown("Micrograms per cubic metre: how many **millionths of a gram** of pollution are in "
-                "a **1 m × 1 m × 1 m box of air**. Higher means dirtier air.")
 
 PAGES[page](menu)
