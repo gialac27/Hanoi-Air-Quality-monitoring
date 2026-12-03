@@ -202,7 +202,7 @@ def fetch_archive(days=30, db_path=DB_PATH, progress=None):
 API_URL = os.environ.get("OPENAQ_API_URL", "https://api.openaq.org/v3")
 API_FOLDER = os.path.join("data", "api")
 SECRETS_FILE = os.path.join(".streamlit", "secrets.toml")
-RECENT_DAYS = 4           # the archive's 3-day gap, plus one day to be safe
+RECENT_DAYS = 4   
 API_PAGE_SIZE = 1000      # measurements per call; a 5-minute station needs 2 calls for 4 days
 API_MAX_PAGES = 10        # safety stop
 
@@ -322,20 +322,20 @@ class DataLoader:
         self.sums = {}         # (station, hour, pollutant) -> (total, count), for hourly averages
         self.seen = set()      # (station, exact time, pollutant) already counted
 
-    # Step 1 - Connect
+    # 1 - Connect
     def connect(self, report):
         if not os.path.exists(self.db_path):
             report["error"] = "no database yet - import a CSV first"
             return None
         return sqlite3.connect(self.db_path)
 
-    # Step 2 - Query: only rows not loaded before, in the order they were stored
+    # 2 - Query: only rows not loaded before, in the order they were stored
     def query(self, conn):
         return conn.execute(
             "SELECT id, location_id, location, datetime, parameter, units, value "
             "FROM measurements WHERE id > ? ORDER BY id", (self.last_id,))
 
-    # Step 3 - Validate one row: (reason, None) if bad, (None, clean values) if good
+    # 3 - Validate one row: (reason, None) if bad, (None, clean values) if good
     def validate(self, row):
         _, loc, _, dt, param, units, value = row
         loc, param = (loc or "").strip(), (param or "").strip().lower()
@@ -358,7 +358,7 @@ class DataLoader:
             return ("bad_datetime", None)
         return (None, (loc, t.astimezone(HANOI), param, v))   # 17:00 UTC = 00:00 next day in Hanoi
 
-    # Step 4 - Build: merge each station-hour's rows into one Reading.
+    # 4 - Build: merge each station-hour's rows into one Reading.
     # Some stations report every 5 minutes, so all values within the same hour
     # are averaged: a Reading is always ONE hour, whatever the station's rhythm.
     def build(self, clean_rows):
