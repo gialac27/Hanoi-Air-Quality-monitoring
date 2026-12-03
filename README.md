@@ -9,8 +9,8 @@ The menu has four pages: **Overview**, **Look up a day**, **Compare stations** a
 
 ## Data from OpenAQ, automatically
 
-The app downloads the measurements itself from OpenAQ's free public archive: **no account or API
-key needed**. It checks for new data each time it opens (at most once an hour), and the
+The app downloads the measurements itself from OpenAQ's free public archive.
+It checks for new data each time it opens (at most once an hour), and the
 **Get the latest data** button in the sidebar checks any time. The first download fetches the
 last year (a minute or two); later checks only fetch new files and take a few seconds.
 
