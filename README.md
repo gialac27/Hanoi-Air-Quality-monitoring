@@ -56,4 +56,10 @@ what each AQI level means for your health, on the Overview page.
 
 ## Sources
 
-- Hanoi Air Quality Monitoring Network, via OpenAQ (locations 2161292, 2161306, 4946812).
+- OpenAQ (n.d.a) Công viên Nhân Chính – Khuất Duy Tiến (location 4946812). Available at: https://explore.openaq.org/locations/4946812 
+- OpenAQ (n.d.b) Minh Khai – Bắc Từ Liêm (location 2161306). Available at: https://explore.openaq.org/locations/2161306
+- OpenAQ (n.d.c) OpenAQ API documentation (version 3). Available at: https://docs.openaq.org/api 
+- OpenAQ (n.d.d) Rate limits. Available at: https://docs.openaq.org/using-the-api/rate-limits
+- OpenAQ (n.d.e) Số 46, phố Lưu Quang Vũ (location 2161292). Available at: https://explore.openaq.org/locations/2161292
+- Streamlit (n.d.a) Deploy your app on Community Cloud. Available at: https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy 
+- Streamlit (n.d.b) Secrets management. Available at: https://docs.streamlit.io/develop/concepts/connections/secrets-management
