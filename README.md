@@ -63,3 +63,4 @@ what each AQI level means for your health, on the Overview page.
 - OpenAQ (n.d.e) Số 46, phố Lưu Quang Vũ (location 2161292). Available at: https://explore.openaq.org/locations/2161292
 - Streamlit (n.d.a) Deploy your app on Community Cloud. Available at: https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy 
 - Streamlit (n.d.b) Secrets management. Available at: https://docs.streamlit.io/develop/concepts/connections/secrets-management
+- United States Environmental Protection Agency (2024) Technical assistance document for the reporting of daily air quality – the Air Quality Index (AQI). Research Triangle Park, NC: US EPA. Available at: https://document.airnow.gov/technical-assistance-document-for-the-reporting-of-daily-air-quailty.pdf 
