@@ -1,9 +1,8 @@
 """
 structures.py - Data structures layer: hand-built abstract data types.
 
-Queue        : FIFO on a circular buffer. New readings wait here in arrival order.
-Stack        : LIFO on a bounded circular buffer. Alert history, newest on top;
-               when full, the OLDEST alert is overwritten.
+Queue        : New readings wait here in arrival order.
+Stack        : Newest on top; when full, the OLDEST alert is overwritten.
 StationIndex : hash table (Python dict), station ID -> that station's readings.
 """
 
