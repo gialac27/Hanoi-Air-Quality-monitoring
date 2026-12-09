@@ -123,9 +123,8 @@ ARCHIVE_URL = (os.environ.get("OPENAQ_ARCHIVE_URL", "https://openaq-data-archive
                + "/records/csv.gz/locationid={id}/year={d:%Y}/month={d:%m}/location-{id}-{d:%Y%m%d}.csv.gz")
 ARCHIVE_FOLDER = os.path.join("data", "archive")
 START_DATES = {"2161292": date(2024, 1, 29), "2161306": date(2024, 1, 29), "4946812": date(2025, 7, 3)}
-RECHECK_DAYS = 5          # files this recent are downloaded again: OpenAQ may still be adding them
+RECHECK_DAYS = 5         
 
-# Website security certificates: use the up-to-date list that comes with Streamlit 
 try:
     import certifi
     SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
