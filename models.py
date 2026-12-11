@@ -3,7 +3,6 @@ models.py - Data structures layer: the program's records.
 
 Reading : one station at one hour. The only record type; all readings are kept
           in one list, list[Reading].
-Alert   : one dangerous station-day, stored on the alert Stack.
 get_key : reads a field from a Reading OR a dictionary, so the sorting and
           searching code works on both.
 """
@@ -34,23 +33,6 @@ class Reading:
     def __repr__(self):
         return (f"{self.location_id} {self.date} {self.hour:02d}:00 "
                 f"PM2.5={self.pm25} PM10={self.pm10}")
-
-
-class Alert:
-    """One dangerous station-day."""
-
-    def __init__(self, location_id, location, date, aqi, main_pollutant, category):
-        self.location_id, self.location, self.date = location_id, location, date
-        self.aqi, self.main_pollutant, self.category = aqi, main_pollutant, category
-        self.raised_at = datetime.now()
-
-    def as_row(self):
-        return {"date": self.date, "station": self.location, "AQI": self.aqi,
-                "category": self.category, "main pollutant": self.main_pollutant}
-
-    def __repr__(self):
-        return f"[{self.category}] {self.location} on {self.date}: AQI {self.aqi} ({self.main_pollutant})"
-
 
 def get_key(item, key):
     """Read a field from a Reading object or a dictionary."""
